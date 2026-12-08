@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemoShop – Home</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <main class="container">
+    <section class="hero" id="hero">
+      <h1 id="hero-title">Everything you need, in one place</h1>
+      <p id="hero-subtitle">Electronics, fashion and home essentials at great prices.</p>
+      <a href="products.html" class="btn btn-primary btn-large" id="shop-now-btn">Shop now</a>
+    </section>
+
+    <section>
+      <h2>Featured products</h2>
+      <div class="grid" id="featured-grid"></div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('featured-grid').innerHTML = PRODUCTS.slice(0, 4).map(productCard).join('');
+    });
+  </script>
+</body>
+</html>

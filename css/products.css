@@ -1,0 +1,5 @@
+/* Products page */
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
+.toolbar input { flex: 2; min-width: 200px; }
+.toolbar select { flex: 1; min-width: 160px; }
+.result-count { color: var(--muted); font-size: .9rem; }

@@ -1,0 +1,3 @@
+/* Contact page */
+.contact-card, #contact-success { max-width: 560px; margin: 0 auto; }
+.char-count { display: block; text-align: right; color: var(--muted); font-size: .8rem; margin-top: 4px; }

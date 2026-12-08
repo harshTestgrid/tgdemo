@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DemoShop – Products</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Products</h1>
+
+    <div class="toolbar">
+      <input type="search" id="search-input" placeholder="Search products…" aria-label="Search products">
+      <select id="category-filter" aria-label="Category">
+        <option value="all">All categories</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Fashion">Fashion</option>
+        <option value="Home">Home</option>
+      </select>
+      <select id="sort-select" aria-label="Sort">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+      <span class="result-count" id="result-count"></span>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+    <p class="empty" id="no-results" hidden>No products match your search.</p>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

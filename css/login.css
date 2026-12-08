@@ -1,0 +1,7 @@
+/* Login page */
+.login-card { max-width: 420px; margin: 40px auto; }
+.login-card h1 { margin-top: 0; }
+.password-row { display: flex; gap: 8px; align-items: center; }
+.password-row input { flex: 1; }
+.checkbox { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.checkbox input { width: auto; }

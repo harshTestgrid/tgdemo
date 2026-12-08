@@ -1,0 +1,10 @@
+/* Home page */
+.hero {
+  text-align: center;
+  padding: 56px 20px;
+  margin: 24px 0 32px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+}
+.hero h1 { font-size: 2.2rem; margin-top: 0; }
+.hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 24px; }
