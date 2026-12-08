@@ -14,6 +14,9 @@
 | TC-08 | Checkout validation | Log in → add product → open `checkout.html` → enter ZIP "12a" → click `#place-order-btn` → check `#checkout-error` |
 | TC-09 | Contact form submit | Open `contact.html` → fill name, email, subject, message → click `#contact-submit` → check `#contact-success` |
 | TC-10 | Home page and navigation | Open `index.html` → check `#hero-title` → click `#shop-now-btn` → check `products.html` opens |
+| TC-11 | Undo removing an item | Add a product → open `cart.html` → click `#remove-p1` → check `#undo-bar` is shown → click `#undo-btn` → check `#qty-p1` is back |
+| TC-12 | Clear the cart | Add two products → open `cart.html` → click `#clear-cart-btn` → check `#cart-empty` is shown and `#cart-count` is 0 |
+| TC-13 | Quantity limits | Add a product → open `cart.html` → check `#qty-minus-p1` is disabled at 1 → click `#qty-plus-p1` until 10 → check `#qty-plus-p1` is disabled |
 
 ## 2. Pushes to try, and what to expect
 
@@ -21,7 +24,7 @@
 |---|---|---|
 | 1 | `login.html`: change the button text "Log in" to "Sign in" | Login tests: TC-01, TC-02 (and TC-07, which logs in) |
 | 2 | `js/products.js`: make the search match the category too | Product tests: TC-03, TC-04 |
-| 3 | `js/cart.js` or `css/cart.css`: change quantity or cart layout | Cart tests: TC-05, TC-06 (maybe TC-07) |
+| 3 | `js/cart.js` or `css/cart.css`: change quantity or cart layout | Cart tests: TC-05, TC-06, TC-11, TC-12, TC-13 (maybe TC-07) |
 | 4 | `js/checkout.js`: change a validation message | Checkout tests: TC-07, TC-08 |
 | 5 | `js/contact.js`: change `MAX_MESSAGE` to 500 | Contact test: TC-09 |
 | 6 | `js/validation.js`: change the email rule | Login, checkout and contact tests: TC-01, TC-02, TC-07, TC-08, TC-09 |

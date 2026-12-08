@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const countLabel = document.getElementById('cart-item-count');
   const undoBar = document.getElementById('undo-bar');
   const undoText = document.getElementById('undo-text');
+  const subtotalLabel = document.getElementById('cart-subtotal-label');
 
   let lastRemoved = null; // { lines: [{ line, index }], timer }
 
@@ -16,7 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const count = cartCount();
     empty.hidden = cart.length > 0;
     summary.hidden = cart.length === 0;
-    countLabel.textContent = count ? `(${count} ${count === 1 ? 'item' : 'items'})` : '';
+    const itemsText = `${count} ${count === 1 ? 'item' : 'items'}`;
+    countLabel.textContent = count ? `(${itemsText})` : '';
+    subtotalLabel.textContent = `Subtotal (${itemsText})`;
 
     list.innerHTML = cart.map((line) => {
       const p = findProduct(line.id);
@@ -104,6 +107,14 @@ document.addEventListener('DOMContentLoaded', () => {
     saveCart([]);
     showUndo(cart.map((line, index) => ({ line, index })), 'Cart cleared');
     render();
+  });
+
+  // Keep this page in step when the cart changes in another tab.
+  window.addEventListener('storage', (e) => {
+    if (e.key === STORAGE_CART) {
+      updateCartBadge();
+      render();
+    }
   });
 
   document.getElementById('checkout-btn').addEventListener('click', () => {
