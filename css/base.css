@@ -51,6 +51,8 @@ h1 { margin: 24px 0 16px; }
 }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+.btn-outline:hover { background: #eff6ff; }
 .btn-link { background: none; color: var(--primary); padding: 4px 6px; }
 .btn-small { padding: 4px 10px; background: var(--border); }
 .btn-large { padding: 14px 28px; font-size: 1.05rem; }
@@ -86,6 +88,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); b
 .modal { position: relative; width: 100%; max-width: 360px; text-align: center; padding: 28px 24px 24px; }
 .modal-icon { font-size: 4rem; }
 .modal .product-name { font-size: 1.3rem; }
+.modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.modal-added { color: var(--success); font-size: .9rem; min-height: 1.2em; margin: 10px 0 0; }
 .modal-close {
   position: absolute; top: 8px; right: 10px; background: none; border: 0; font-size: 1.6rem;
   line-height: 1; color: var(--muted); cursor: pointer;
