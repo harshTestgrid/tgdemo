@@ -56,14 +56,6 @@ function saveCart(cart) {
   updateCartBadge();
 }
 
-function addToCart(productId) {
-  const cart = getCart();
-  const line = cart.find((l) => l.id === productId);
-  if (line) line.qty += 1; else cart.push({ id: productId, qty: 1 });
-  saveCart(cart);
-  showToast('Added to cart');
-}
-
 function cartCount() {
   return getCart().reduce((n, l) => n + l.qty, 0);
 }
@@ -125,22 +117,7 @@ function updateCartBadge() {
   if (badge) badge.textContent = cartCount();
 }
 
-function showToast(message) {
-  let toast = document.getElementById('toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'toast';
-    toast.className = 'toast';
-    document.body.append(toast);
-  }
-  toast.textContent = message;
-  toast.classList.add('show');
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => toast.classList.remove('show'), 1800);
-}
-
-// Product cards only show a summary. Clicking one opens the product popup,
-// which is the only place the "Add to cart" button appears.
+// Product cards only show a summary. Clicking one opens the product details popup.
 function productCard(p) {
   return `
     <div class="card product-card" data-testid="product-${p.id}" data-id="${p.id}"
@@ -167,11 +144,10 @@ function openProduct(productId) {
       <h2 class="product-name" id="modal-title">${p.name}</h2>
       <p class="product-category">${p.category}</p>
       <p class="product-price">${money(p.price)}</p>
-      <button class="btn btn-primary btn-block add-to-cart" id="add-to-cart-${p.id}" data-id="${p.id}">Add to cart</button>
     </div>`;
   document.body.append(overlay);
   openProduct.returnFocus = document.activeElement;
-  document.getElementById(`add-to-cart-${p.id}`).focus();
+  document.getElementById('modal-close').focus();
 }
 
 function closeProduct() {
@@ -185,8 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHeader();
   renderFooter();
   document.body.addEventListener('click', (e) => {
-    const btn = e.target.closest('.add-to-cart');
-    if (btn) { addToCart(btn.dataset.id); closeProduct(); return; }
     if (e.target.id === 'product-modal' || e.target.closest('#modal-close')) { closeProduct(); return; }
     const card = e.target.closest('.product-card');
     if (card) openProduct(card.dataset.id);
