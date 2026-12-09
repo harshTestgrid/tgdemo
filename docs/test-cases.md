@@ -8,7 +8,7 @@
 | TC-02 | Login with wrong password | Open `login.html` → type valid email and wrong password → click `#login-btn` → check `#login-error` says "Invalid email or password." |
 | TC-03 | Search products | Open `products.html` → type "watch" in `#search-input` → check only "Smart Watch" is shown |
 | TC-04 | Filter and sort products | Open `products.html` → choose "Fashion" in `#category-filter` → choose "Price: Low to High" in `#sort-select` → check order |
-| TC-05 | Add to cart and update quantity | Open `products.html` → click `#add-to-cart-p1` → open `cart.html` → click `#qty-plus-p1` → check `#qty-p1` is 2 and the total updates |
+| TC-05 | Add to cart and update quantity | Open `products.html` → click `#product-card-p1` → click `#add-to-cart-p1` in the popup → open `cart.html` → click `#qty-plus-p1` → check `#qty-p1` is 2 and the total updates |
 | TC-06 | Remove item from cart | Add a product → open `cart.html` → click `#remove-p1` → check `#cart-empty` is shown |
 | TC-07 | Checkout as logged-in user | Log in → add product → open `cart.html` → click `#checkout-btn` → fill shipping → card `4242 4242 4242 4242` → click `#place-order-btn` → check `#order-success` |
 | TC-08 | Checkout validation | Log in → add product → open `checkout.html` → enter ZIP "12a" → click `#place-order-btn` → check `#checkout-error` |

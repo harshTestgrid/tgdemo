@@ -118,15 +118,46 @@ function showToast(message) {
   showToast.timer = setTimeout(() => toast.classList.remove('show'), 1800);
 }
 
+// Product cards only show a summary. Clicking one opens the product popup,
+// which is the only place the "Add to cart" button appears.
 function productCard(p) {
   return `
-    <div class="card product-card" data-testid="product-${p.id}">
+    <div class="card product-card" data-testid="product-${p.id}" data-id="${p.id}"
+         id="product-card-${p.id}" role="button" tabindex="0" aria-label="View ${p.name}">
       <div class="product-icon">${p.icon}</div>
       <h3 class="product-name">${p.name}</h3>
       <p class="product-category">${p.category}</p>
       <p class="product-price">${money(p.price)}</p>
-      <button class="btn btn-primary add-to-cart" id="add-to-cart-${p.id}" data-id="${p.id}">Add to cart</button>
+      <span class="product-view">View details</span>
     </div>`;
+}
+
+function openProduct(productId) {
+  const p = findProduct(productId);
+  if (!p) return;
+  closeProduct();
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'product-modal';
+  overlay.innerHTML = `
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-title" data-testid="product-modal-${p.id}">
+      <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+      <div class="product-icon modal-icon">${p.icon}</div>
+      <h2 class="product-name" id="modal-title">${p.name}</h2>
+      <p class="product-category">${p.category}</p>
+      <p class="product-price">${money(p.price)}</p>
+      <button class="btn btn-primary btn-block add-to-cart" id="add-to-cart-${p.id}" data-id="${p.id}">Add to cart</button>
+    </div>`;
+  document.body.append(overlay);
+  openProduct.returnFocus = document.activeElement;
+  document.getElementById(`add-to-cart-${p.id}`).focus();
+}
+
+function closeProduct() {
+  const modal = document.getElementById('product-modal');
+  if (!modal) return;
+  modal.remove();
+  if (openProduct.returnFocus) openProduct.returnFocus.focus();
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -134,6 +165,14 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFooter();
   document.body.addEventListener('click', (e) => {
     const btn = e.target.closest('.add-to-cart');
-    if (btn) addToCart(btn.dataset.id);
+    if (btn) { addToCart(btn.dataset.id); closeProduct(); return; }
+    if (e.target.id === 'product-modal' || e.target.closest('#modal-close')) { closeProduct(); return; }
+    const card = e.target.closest('.product-card');
+    if (card) openProduct(card.dataset.id);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeProduct(); return; }
+    const card = e.target.closest && e.target.closest('.product-card');
+    if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openProduct(card.dataset.id); }
   });
 });
