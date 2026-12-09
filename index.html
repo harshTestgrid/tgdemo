@@ -12,10 +12,12 @@
     <section class="hero" id="hero">
       <h1 id="hero-title">Everything you need, in one place</h1>
       <p id="hero-subtitle">Electronics, fashion and home essentials at great prices.</p>
-      <a href="products.html" class="btn btn-primary btn-large" id="shop-now-btn">Shop now</a>
+      <a href="products.html" class="btn btn-primary btn-large" id="shop-now-btn" hidden>Shop now</a>
+      <a href="login.html" class="btn btn-primary btn-large" id="signin-btn" hidden>Sign in</a>
+      <p class="hint" id="signin-hint" hidden>Sign in to browse products, add to cart and check out.</p>
     </section>
 
-    <section>
+    <section id="featured-section" hidden>
       <h2>Featured products</h2>
       <div class="grid" id="featured-grid"></div>
     </section>
@@ -25,7 +27,14 @@
   <script src="js/common.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('featured-grid').innerHTML = PRODUCTS.slice(0, 4).map(productCard).join('');
+      const signedIn = !!getUser();
+      document.getElementById('shop-now-btn').hidden = !signedIn;
+      document.getElementById('featured-section').hidden = !signedIn;
+      document.getElementById('signin-btn').hidden = signedIn;
+      document.getElementById('signin-hint').hidden = signedIn;
+      if (signedIn) {
+        document.getElementById('featured-grid').innerHTML = PRODUCTS.slice(0, 4).map(productCard).join('');
+      }
     });
   </script>
 </body>

@@ -19,6 +19,23 @@ function logout() {
   window.location.href = 'index.html';
 }
 
+function currentPage() {
+  return window.location.pathname.split('/').pop() || 'index.html';
+}
+
+// Guests may only see the home page (with a "Sign in" button) and the login page.
+// Every other page needs a signed-in user.
+const PUBLIC_PAGES = ['index.html', 'login.html'];
+
+(function guardPage() {
+  const page = currentPage();
+  if (!getUser() && !PUBLIC_PAGES.includes(page)) {
+    window.location.replace('login.html?next=' + encodeURIComponent(page));
+  } else if (getUser() && page === 'login.html') {
+    window.location.replace(new URLSearchParams(window.location.search).get('next') || 'index.html');
+  }
+})();
+
 // Sends a guest to the login page and brings them back afterwards.
 function requireLogin() {
   if (!getUser()) {
@@ -67,23 +84,27 @@ function money(n) {
 // ---------- layout ----------
 function renderHeader() {
   const user = getUser();
-  const page = window.location.pathname.split('/').pop() || 'index.html';
+  const page = currentPage();
   const link = (href, label, id) =>
     `<a href="${href}" id="${id}" class="nav-link${page === href ? ' active' : ''}">${label}</a>`;
 
   const header = document.createElement('header');
   header.className = 'site-header';
-  header.innerHTML = `
+  header.innerHTML = user
+    ? `
     <a href="index.html" class="logo" id="logo">🛍️ DemoShop</a>
     <nav class="main-nav" id="main-nav">
       ${link('index.html', 'Home', 'nav-home')}
       ${link('products.html', 'Products', 'nav-products')}
       ${link('cart.html', 'Cart <span class="badge" id="cart-count">0</span>', 'nav-cart')}
       ${link('contact.html', 'Contact', 'nav-contact')}
-      ${user
-        ? `<span class="welcome" id="welcome-user">Hi, ${user.name}</span>
-           <button class="btn btn-link" id="logout-btn">Logout</button>`
-        : link('login.html', 'Login', 'nav-login')}
+      <span class="welcome" id="welcome-user">Hi, ${user.name}</span>
+      <button class="btn btn-link" id="logout-btn">Logout</button>
+    </nav>`
+    : `
+    <a href="index.html" class="logo" id="logo">🛍️ DemoShop</a>
+    <nav class="main-nav" id="main-nav">
+      ${page === 'login.html' ? '' : '<a href="login.html" class="btn btn-primary" id="nav-login">Sign in</a>'}
     </nav>`;
   document.body.prepend(header);
 

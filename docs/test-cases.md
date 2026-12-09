@@ -2,6 +2,8 @@
 
 ## 1. Test cases to create in the TestGrid workflow
 
+Guests only see the home page (with a `#signin-btn` / `#nav-login` "Sign in" button) and `login.html`. Every other page sends a guest to `login.html`, so every test except TC-01, TC-02 and TC-14 must log in first (see TC-01).
+
 | ID | Name | Steps |
 |---|---|---|
 | TC-01 | Login with valid user | Open `login.html` → type `demo@shop.test` in `#login-email` → type `Demo@123` in `#login-password` → click `#login-btn` → check `#welcome-user` shows "Hi, Demo User" |
@@ -13,10 +15,11 @@
 | TC-07 | Checkout as logged-in user | Log in → add product → open `cart.html` → click `#checkout-btn` → fill shipping → card `4242 4242 4242 4242` → click `#place-order-btn` → check `#order-success` |
 | TC-08 | Checkout validation | Log in → add product → open `checkout.html` → enter ZIP "12a" → click `#place-order-btn` → check `#checkout-error` |
 | TC-09 | Contact form submit | Open `contact.html` → fill name, email, subject, message → click `#contact-submit` → check `#contact-success` |
-| TC-10 | Home page and navigation | Open `index.html` → check `#hero-title` → click `#shop-now-btn` → check `products.html` opens |
+| TC-10 | Home page and navigation | Log in → open `index.html` → check `#hero-title` → click `#shop-now-btn` → check `products.html` opens |
 | TC-11 | Undo removing an item | Add a product → open `cart.html` → click `#remove-p1` → check `#undo-bar` is shown → click `#undo-btn` → check `#qty-p1` is back |
 | TC-12 | Clear the cart | Add two products → open `cart.html` → click `#clear-cart-btn` → check `#cart-empty` is shown and `#cart-count` is 0 |
 | TC-13 | Quantity limits | Add a product → open `cart.html` → check `#qty-minus-p1` is disabled at 1 → click `#qty-plus-p1` until 10 → check `#qty-plus-p1` is disabled |
+| TC-14 | Guest sees only Sign in | Log out (or clear storage) → open `index.html` → check `#signin-btn` is shown and `#featured-section`, `#nav-products` are not → open `products.html` → check it redirects to `login.html` → log in → check it returns to `products.html`
 
 ## 2. Pushes to try, and what to expect
 
