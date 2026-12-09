@@ -56,6 +56,15 @@ function saveCart(cart) {
   updateCartBadge();
 }
 
+// "Shop now" in the product popup: puts one of the product in the cart and opens the cart.
+function shopNow(productId) {
+  const cart = getCart();
+  const line = cart.find((l) => l.id === productId);
+  if (line) line.qty += 1; else cart.push({ id: productId, qty: 1 });
+  saveCart(cart);
+  window.location.href = 'cart.html';
+}
+
 function cartCount() {
   return getCart().reduce((n, l) => n + l.qty, 0);
 }
@@ -144,10 +153,11 @@ function openProduct(productId) {
       <h2 class="product-name" id="modal-title">${p.name}</h2>
       <p class="product-category">${p.category}</p>
       <p class="product-price">${money(p.price)}</p>
+      <button class="btn btn-primary btn-block shop-now" id="shop-now-${p.id}" data-id="${p.id}">Shop now</button>
     </div>`;
   document.body.append(overlay);
   openProduct.returnFocus = document.activeElement;
-  document.getElementById('modal-close').focus();
+  document.getElementById(`shop-now-${p.id}`).focus();
 }
 
 function closeProduct() {
@@ -161,6 +171,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHeader();
   renderFooter();
   document.body.addEventListener('click', (e) => {
+    const shopBtn = e.target.closest('.shop-now');
+    if (shopBtn) { shopNow(shopBtn.dataset.id); return; }
     if (e.target.id === 'product-modal' || e.target.closest('#modal-close')) { closeProduct(); return; }
     const card = e.target.closest('.product-card');
     if (card) openProduct(card.dataset.id);
