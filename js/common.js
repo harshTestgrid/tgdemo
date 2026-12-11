@@ -56,7 +56,7 @@ function saveCart(cart) {
   updateCartBadge();
 }
 
-// Puts one of the product in the cart (used by "Shop now").
+// "Add to cart" in the product popup: puts one of the product in the cart and stays on the page.
 function addToCart(productId) {
   const cart = getCart();
   const line = cart.find((l) => l.id === productId);
@@ -158,7 +158,11 @@ function openProduct(productId) {
       <h2 class="product-name" id="modal-title">${p.name}</h2>
       <p class="product-category">${p.category}</p>
       <p class="product-price">${money(p.price)}</p>
-      <button class="btn btn-primary btn-block shop-now" id="shop-now-${p.id}" data-id="${p.id}">Shop now</button>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-block add-to-cart" id="add-to-cart-${p.id}" data-id="${p.id}">Add to cart</button>
+        <button class="btn btn-primary btn-block shop-now" id="shop-now-${p.id}" data-id="${p.id}">Shop now</button>
+      </div>
+      <p class="modal-added" id="added-msg-${p.id}" role="status"></p>
     </div>`;
   document.body.append(overlay);
   openProduct.returnFocus = document.activeElement;
@@ -178,6 +182,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.body.addEventListener('click', (e) => {
     const shopBtn = e.target.closest('.shop-now');
     if (shopBtn) { shopNow(shopBtn.dataset.id); return; }
+    const addBtn = e.target.closest('.add-to-cart');
+    if (addBtn) {
+      addToCart(addBtn.dataset.id);
+      const qty = (getCart().find((l) => l.id === addBtn.dataset.id) || {}).qty || 0;
+      document.getElementById(`added-msg-${addBtn.dataset.id}`).textContent = `Added to cart (${qty} in cart)`;
+      return;
+    }
     if (e.target.id === 'product-modal' || e.target.closest('#modal-close')) { closeProduct(); return; }
     const card = e.target.closest('.product-card');
     if (card) openProduct(card.dataset.id);
