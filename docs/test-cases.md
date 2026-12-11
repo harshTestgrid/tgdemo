@@ -4,7 +4,7 @@
 
 Guests only see the home page (with a `#signin-btn` / `#nav-login` "Sign in" button) and `login.html`. Every other page sends a guest to `login.html`, so every test except TC-01, TC-02 and TC-14 must log in first (see TC-01).
 
-There is no "Add to cart" button any more. Tests that start with "Add a product" (TC-06, TC-07, TC-08, TC-11, TC-12, TC-13) need the cart filled beforehand, for example by setting `localStorage.demo_shop_cart` to `[{"id":"p1","qty":1}]`.
+"Add a product" means: open `products.html` → click `#product-card-<id>` → in the popup click `#add-to-cart-<id>` (adds it, popup stays open, `#added-msg-<id>` confirms).
 
 | ID | Name | Steps |
 |---|---|---|
@@ -22,6 +22,7 @@ There is no "Add to cart" button any more. Tests that start with "Add a product"
 | TC-12 | Clear the cart | Add two products → open `cart.html` → click `#clear-cart-btn` → check `#cart-empty` is shown and `#cart-count` is 0 |
 | TC-13 | Quantity limits | Add a product → open `cart.html` → check `#qty-minus-p1` is disabled at 1 → click `#qty-plus-p1` until 10 → check `#qty-plus-p1` is disabled |
 | TC-14 | Guest sees only Sign in | Log out (or clear storage) → open `index.html` → check `#signin-btn` is shown and `#featured-section`, `#nav-products` are not → open `products.html` → check it redirects to `login.html` → log in → check it returns to `products.html`
+| TC-15 | Add to cart from the popup | Open `products.html` → click `#product-card-p2` → click `#add-to-cart-p2` twice → check `#added-msg-p2` says "Added to cart (2 in cart)" and `#cart-count` is 2 → press Esc → open `cart.html` → check `#qty-p2` is 2
 
 ## 2. Pushes to try, and what to expect
 

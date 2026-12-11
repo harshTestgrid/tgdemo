@@ -56,6 +56,14 @@ function saveCart(cart) {
   updateCartBadge();
 }
 
+// "Add to cart" in the product popup: puts one of the product in the cart and stays on the page.
+function addToCart(productId) {
+  const cart = getCart();
+  const line = cart.find((l) => l.id === productId);
+  if (line) line.qty += 1; else cart.push({ id: productId, qty: 1 });
+  saveCart(cart);
+}
+
 function cartCount() {
   return getCart().reduce((n, l) => n + l.qty, 0);
 }
@@ -144,10 +152,12 @@ function openProduct(productId) {
       <h2 class="product-name" id="modal-title">${p.name}</h2>
       <p class="product-category">${p.category}</p>
       <p class="product-price">${money(p.price)}</p>
+      <button class="btn btn-primary btn-block add-to-cart" id="add-to-cart-${p.id}" data-id="${p.id}">Add to cart</button>
+      <p class="modal-added" id="added-msg-${p.id}" role="status"></p>
     </div>`;
   document.body.append(overlay);
   openProduct.returnFocus = document.activeElement;
-  document.getElementById('modal-close').focus();
+  document.getElementById(`add-to-cart-${p.id}`).focus();
 }
 
 function closeProduct() {
@@ -161,6 +171,13 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHeader();
   renderFooter();
   document.body.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('.add-to-cart');
+    if (addBtn) {
+      addToCart(addBtn.dataset.id);
+      const qty = (getCart().find((l) => l.id === addBtn.dataset.id) || {}).qty || 0;
+      document.getElementById(`added-msg-${addBtn.dataset.id}`).textContent = `Added to cart (${qty} in cart)`;
+      return;
+    }
     if (e.target.id === 'product-modal' || e.target.closest('#modal-close')) { closeProduct(); return; }
     const card = e.target.closest('.product-card');
     if (card) openProduct(card.dataset.id);
