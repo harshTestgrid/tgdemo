@@ -64,12 +64,6 @@ function addToCart(productId) {
   saveCart(cart);
 }
 
-// "Shop now" in the product popup: adds the product and opens the cart.
-function shopNow(productId) {
-  addToCart(productId);
-  window.location.href = 'cart.html';
-}
-
 function cartCount() {
   return getCart().reduce((n, l) => n + l.qty, 0);
 }
@@ -158,15 +152,12 @@ function openProduct(productId) {
       <h2 class="product-name" id="modal-title">${p.name}</h2>
       <p class="product-category">${p.category}</p>
       <p class="product-price">${money(p.price)}</p>
-      <div class="modal-actions">
-        <button class="btn btn-outline btn-block add-to-cart" id="add-to-cart-${p.id}" data-id="${p.id}">Add to cart</button>
-        <button class="btn btn-primary btn-block shop-now" id="shop-now-${p.id}" data-id="${p.id}">Shop now</button>
-      </div>
+      <button class="btn btn-primary btn-block add-to-cart" id="add-to-cart-${p.id}" data-id="${p.id}">Add to cart</button>
       <p class="modal-added" id="added-msg-${p.id}" role="status"></p>
     </div>`;
   document.body.append(overlay);
   openProduct.returnFocus = document.activeElement;
-  document.getElementById(`shop-now-${p.id}`).focus();
+  document.getElementById(`add-to-cart-${p.id}`).focus();
 }
 
 function closeProduct() {
@@ -180,8 +171,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHeader();
   renderFooter();
   document.body.addEventListener('click', (e) => {
-    const shopBtn = e.target.closest('.shop-now');
-    if (shopBtn) { shopNow(shopBtn.dataset.id); return; }
     const addBtn = e.target.closest('.add-to-cart');
     if (addBtn) {
       addToCart(addBtn.dataset.id);

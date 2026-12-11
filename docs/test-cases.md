@@ -4,7 +4,7 @@
 
 Guests only see the home page (with a `#signin-btn` / `#nav-login` "Sign in" button) and `login.html`. Every other page sends a guest to `login.html`, so every test except TC-01, TC-02 and TC-14 must log in first (see TC-01).
 
-"Add a product" means: open `products.html` → click `#product-card-<id>` → in the popup click `#add-to-cart-<id>` (adds it, popup stays open, `#added-msg-<id>` confirms) or `#shop-now-<id>` (adds it and opens `cart.html`).
+"Add a product" means: open `products.html` → click `#product-card-<id>` → in the popup click `#add-to-cart-<id>` (adds it, popup stays open, `#added-msg-<id>` confirms).
 
 | ID | Name | Steps |
 |---|---|---|
@@ -12,7 +12,7 @@ Guests only see the home page (with a `#signin-btn` / `#nav-login` "Sign in" but
 | TC-02 | Login with wrong password | Open `login.html` → type valid email and wrong password → click `#login-btn` → check `#login-error` says "Invalid email or password." |
 | TC-03 | Search products | Open `products.html` → type "watch" in `#search-input` → check only "Smart Watch" is shown |
 | TC-04 | Filter and sort products | Open `products.html` → choose "Fashion" in `#category-filter` → choose "Price: Low to High" in `#sort-select` → check order |
-| TC-05 | Shop now and update quantity | Open `products.html` → click `#product-card-p1` → click `#shop-now-p1` in the popup → check `cart.html` opens with Wireless Headphones → click `#qty-plus-p1` → check `#qty-p1` is 2 and the total updates |
+| TC-05 | View product details | Open `products.html` → click `#product-card-p1` → check `#product-modal` shows "Wireless Headphones" → click `#modal-close` → check the popup is gone |
 | TC-06 | Remove item from cart | Add a product → open `cart.html` → click `#remove-p1` → check `#cart-empty` is shown |
 | TC-07 | Checkout as logged-in user | Log in → add product → open `cart.html` → click `#checkout-btn` → fill shipping → card `4242 4242 4242 4242` → click `#place-order-btn` → check `#order-success` |
 | TC-08 | Checkout validation | Log in → add product → open `checkout.html` → enter ZIP "12a" → click `#place-order-btn` → check `#checkout-error` |
